@@ -1,0 +1,9 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABRICKS_HOST = os.environ["DATABRICKS_HOST"]
+DATABRICKS_HTTP_PATH = os.environ["DATABRICKS_HTTP_PATH"]
+DATABRICKS_CLIENT_ID = os.environ["DATABRICKS_CLIENT_ID"]
+DATABRICKS_CLIENT_SECRET = os.environ["DATABRICKS_CLIENT_SECRET"]

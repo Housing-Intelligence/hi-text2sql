@@ -1,0 +1,750 @@
+{
+  "tables": [
+    {
+      "full_name": "dbt_databricks_hi.gold_text2sql.community_air_quality_trend",
+      "columns": [
+        {
+          "name": "community_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Unique residential community identifier."
+        },
+        {
+          "name": "community_name",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Residential community name."
+        },
+        {
+          "name": "selected_data_method",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Selected air quality data source and calculation method. AQICN provides AQI observations, while OPEN_METEO provides pollutant measurements using spatial interpolation.\n"
+        },
+        {
+          "name": "latest_measurement_time",
+          "data_type": "TIMESTAMP",
+          "nullable": "YES",
+          "description": "Timestamp of the latest available hourly observation."
+        },
+        {
+          "name": "latest_aqi",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest AQI observation. Available for AQICN communities."
+        },
+        {
+          "name": "latest_dominant_pollutant",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Dominant pollutant associated with the latest AQICN observation."
+        },
+        {
+          "name": "latest_pm25",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated PM2.5 concentration."
+        },
+        {
+          "name": "latest_pm10",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated PM10 concentration."
+        },
+        {
+          "name": "latest_no2",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated nitrogen dioxide concentration."
+        },
+        {
+          "name": "latest_o3",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated ozone concentration."
+        },
+        {
+          "name": "latest_so2",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated sulfur dioxide concentration."
+        },
+        {
+          "name": "latest_co",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latest estimated carbon monoxide measurement."
+        },
+        {
+          "name": "avg_aqi_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average AQI over the last 7 days."
+        },
+        {
+          "name": "max_aqi_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Maximum AQI over the last 7 days."
+        },
+        {
+          "name": "min_aqi_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Minimum AQI over the last 7 days."
+        },
+        {
+          "name": "p95_aqi_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "95th percentile AQI over the last 7 days."
+        },
+        {
+          "name": "avg_aqi_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average AQI over the last 30 days."
+        },
+        {
+          "name": "max_aqi_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Maximum AQI over the last 30 days."
+        },
+        {
+          "name": "min_aqi_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Minimum AQI over the last 30 days."
+        },
+        {
+          "name": "p95_aqi_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "95th percentile AQI over the last 30 days."
+        },
+        {
+          "name": "avg_aqi_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average AQI over the last 90 days."
+        },
+        {
+          "name": "max_aqi_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Maximum AQI over the last 90 days."
+        },
+        {
+          "name": "min_aqi_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Minimum AQI over the last 90 days."
+        },
+        {
+          "name": "p95_aqi_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "95th percentile AQI over the last 90 days."
+        },
+        {
+          "name": "avg_pm25_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM2.5 concentration over the last 7 days."
+        },
+        {
+          "name": "avg_pm10_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM10 concentration over the last 7 days."
+        },
+        {
+          "name": "avg_no2_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average NO2 concentration over the last 7 days."
+        },
+        {
+          "name": "avg_o3_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average O3 concentration over the last 7 days."
+        },
+        {
+          "name": "avg_so2_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average SO2 concentration over the last 7 days."
+        },
+        {
+          "name": "avg_co_7d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average CO concentration over the last 7 days."
+        },
+        {
+          "name": "avg_pm25_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM2.5 concentration over the last 30 days."
+        },
+        {
+          "name": "avg_pm10_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM10 concentration over the last 30 days."
+        },
+        {
+          "name": "avg_no2_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average NO2 concentration over the last 30 days."
+        },
+        {
+          "name": "avg_o3_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average O3 concentration over the last 30 days."
+        },
+        {
+          "name": "avg_so2_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average SO2 concentration over the last 30 days."
+        },
+        {
+          "name": "avg_co_30d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average CO concentration over the last 30 days."
+        },
+        {
+          "name": "avg_pm25_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM2.5 concentration over the last 90 days."
+        },
+        {
+          "name": "avg_pm10_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average PM10 concentration over the last 90 days."
+        },
+        {
+          "name": "avg_no2_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average NO2 concentration over the last 90 days."
+        },
+        {
+          "name": "avg_o3_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average O3 concentration over the last 90 days."
+        },
+        {
+          "name": "avg_so2_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average SO2 concentration over the last 90 days."
+        },
+        {
+          "name": "avg_co_90d",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average CO concentration over the last 90 days."
+        },
+        {
+          "name": "observed_hours_7d",
+          "data_type": "LONG",
+          "nullable": "YES",
+          "description": "Number of hourly AQI observations over the last 7 days."
+        },
+        {
+          "name": "observed_hours_30d",
+          "data_type": "LONG",
+          "nullable": "YES",
+          "description": "Number of hourly AQI observations over the last 30 days."
+        },
+        {
+          "name": "observed_hours_90d",
+          "data_type": "LONG",
+          "nullable": "YES",
+          "description": "Number of hourly AQI observations over the last 90 days."
+        },
+        {
+          "name": "aqi_coverage_pct_7d",
+          "data_type": "DECIMAL",
+          "nullable": "YES",
+          "description": "AQI observation coverage percentage over the last 7 days, calculated against 168 expected hourly observations.\n"
+        },
+        {
+          "name": "aqi_coverage_pct_30d",
+          "data_type": "DECIMAL",
+          "nullable": "YES",
+          "description": "AQI observation coverage percentage over the last 30 days, calculated against 720 expected hourly observations.\n"
+        },
+        {
+          "name": "aqi_coverage_pct_90d",
+          "data_type": "DECIMAL",
+          "nullable": "YES",
+          "description": "AQI observation coverage percentage over the last 90 days, calculated against 2160 expected hourly observations."
+        }
+      ]
+    },
+    {
+      "full_name": "dbt_databricks_hi.gold_text2sql.community_profile",
+      "columns": [
+        {
+          "name": "community_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Unique residential community identifier."
+        },
+        {
+          "name": "community_name",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Residential community name."
+        },
+        {
+          "name": "pinyin",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Community name in Pinyin."
+        },
+        {
+          "name": "city_name",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "City name."
+        },
+        {
+          "name": "subdistrict",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Administrative subdistrict."
+        },
+        {
+          "name": "business_area",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Business district name."
+        },
+        {
+          "name": "address",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Community address."
+        },
+        {
+          "name": "longitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Geographic longitude."
+        },
+        {
+          "name": "latitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Geographic latitude."
+        },
+        {
+          "name": "grid_lat",
+          "data_type": "LONG",
+          "nullable": "YES",
+          "description": "Latitude component of geographic grid."
+        },
+        {
+          "name": "grid_lng",
+          "data_type": "LONG",
+          "nullable": "YES",
+          "description": "Longitude component of geographic grid."
+        },
+        {
+          "name": "geo_grid_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Geographic grid identifier."
+        },
+        {
+          "name": "building_type",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Building height or structure category."
+        },
+        {
+          "name": "ownership_type",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Property ownership type."
+        },
+        {
+          "name": "completion_year",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Year when the community was completed."
+        },
+        {
+          "name": "property_type",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Residential property type."
+        },
+        {
+          "name": "total_households",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Total number of households."
+        },
+        {
+          "name": "total_area",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Total community area."
+        },
+        {
+          "name": "green_rate",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Community green space ratio."
+        },
+        {
+          "name": "heating",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Heating information."
+        },
+        {
+          "name": "water_supply",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Water supply information."
+        },
+        {
+          "name": "property_service",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Property management service information."
+        },
+        {
+          "name": "has_elevator",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Indicates whether the building has an elevator, 0 or 1."
+        },
+        {
+          "name": "avg_price",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Average community property price."
+        },
+        {
+          "name": "building_quality_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Building quality score."
+        },
+        {
+          "name": "environment_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Environmental quality score."
+        },
+        {
+          "name": "commerce_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Commercial amenities score."
+        },
+        {
+          "name": "education_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Education resources score."
+        },
+        {
+          "name": "popularity_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Community popularity score."
+        },
+        {
+          "name": "user_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "User evaluation score."
+        },
+        {
+          "name": "transport_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Transportation convenience score."
+        },
+        {
+          "name": "living_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Overall living score."
+        },
+        {
+          "name": "living_quality_score",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Living quality score or source-provided attribute."
+        },
+        {
+          "name": "description",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Detailed community description."
+        },
+        {
+          "name": "pros",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Community advantages."
+        },
+        {
+          "name": "cons",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Community disadvantages."
+        }
+      ]
+    },
+    {
+      "full_name": "dbt_databricks_hi.gold_text2sql.community_poi_summary",
+      "columns": [
+        {
+          "name": "community_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Unique identifier of the residential community."
+        },
+        {
+          "name": "community_name",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Name of the residential community."
+        },
+        {
+          "name": "community_longitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Longitude of the residential community."
+        },
+        {
+          "name": "community_latitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latitude of the residential community."
+        },
+        {
+          "name": "source_poi_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Original identifier of the POI from the POI source dataset."
+        },
+        {
+          "name": "poi_name",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Name of the nearby point of interest."
+        },
+        {
+          "name": "major_category",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Top-level POI category."
+        },
+        {
+          "name": "middle_category",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Second-level POI category."
+        },
+        {
+          "name": "minor_category",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "English name of the POI minor category."
+        },
+        {
+          "name": "poi_longitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Longitude of the POI."
+        },
+        {
+          "name": "poi_latitude",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Latitude of the POI."
+        },
+        {
+          "name": "semantic_group",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Semantic grouping of the POI, such as education, healthcare, transportation or commerce.\n"
+        },
+        {
+          "name": "relevance_weight",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Semantic relevance weight assigned to the POI minor category. Higher values indicate greater relevance to residential community evaluation.\n"
+        },
+        {
+          "name": "impact_type",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Type of impact the POI has on residential community evaluation.\n"
+        },
+        {
+          "name": "poi_semantic_description",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Natural-language description of the POI minor category and its semantic meaning.\n"
+        },
+        {
+          "name": "distance_m",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Haversine distance in meters between the POI and the residential community.\n"
+        },
+        {
+          "name": "distance_band",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Distance range of the POI from the community. Possible values: 0_500M, 500M_1KM, 1KM_3KM.\n"
+        },
+        {
+          "name": "within_500m",
+          "data_type": "BOOLEAN",
+          "nullable": "YES",
+          "description": "Whether the POI is within 500 meters of the community."
+        },
+        {
+          "name": "within_1km",
+          "data_type": "BOOLEAN",
+          "nullable": "YES",
+          "description": "Whether the POI is within 1 kilometer of the community."
+        },
+        {
+          "name": "within_3km",
+          "data_type": "BOOLEAN",
+          "nullable": "YES",
+          "description": "Whether the POI is within 3 kilometers of the community."
+        }
+      ]
+    },
+    {
+      "full_name": "dbt_databricks_hi.gold_text2sql.sales_transaction",
+      "columns": [
+        {
+          "name": "community_id",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Standardized community identifier linked to the community dimension. NULL means the transaction could not be matched to a known community.\n"
+        },
+        {
+          "name": "community",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Original community name recorded in the sales data."
+        },
+        {
+          "name": "city",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "City of the property transaction."
+        },
+        {
+          "name": "district",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Administrative district of the property."
+        },
+        {
+          "name": "business_district",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Business district of the property."
+        },
+        {
+          "name": "orientation",
+          "data_type": "ARRAY",
+          "nullable": "YES",
+          "description": "Property orientation, such as south-facing."
+        },
+        {
+          "name": "area_sqm",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Property floor area in square meters."
+        },
+        {
+          "name": "floor_position",
+          "data_type": "STRING",
+          "nullable": "YES",
+          "description": "Relative floor position, such as low, middle or high."
+        },
+        {
+          "name": "floor_number",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Actual floor number of the property."
+        },
+        {
+          "name": "room_num",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Number of bedrooms."
+        },
+        {
+          "name": "hall_num",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Number of living rooms."
+        },
+        {
+          "name": "transaction_date",
+          "data_type": "DATE",
+          "nullable": "YES",
+          "description": "Date when the property transaction occurred."
+        },
+        {
+          "name": "transaction_year",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Calendar year of the property transaction."
+        },
+        {
+          "name": "deal_cycle",
+          "data_type": "INT",
+          "nullable": "YES",
+          "description": "Time taken to complete the transaction."
+        },
+        {
+          "name": "listing_price_wan",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Listing price in units of 10,000 CNY."
+        },
+        {
+          "name": "deal_price_wan",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Final transaction price in units of 10,000 CNY."
+        },
+        {
+          "name": "price_per_sqm_yuan",
+          "data_type": "DOUBLE",
+          "nullable": "YES",
+          "description": "Transaction price per square meter in CNY."
+        }
+      ]
+    }
+  ]
+}

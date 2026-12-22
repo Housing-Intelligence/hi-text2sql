@@ -1,58 +1,64 @@
+
 import json
-from pathlib import Path
+import logging
 
-from app.schema.allowlist import ALLOWLIST
-from app.schema.inspector import (
-    get_connection,
-    inspect_table,
-)
+from app.llm.client import LLMClient
+from app.sql_generator.generator import SQLGenerator
+from app.validator.sql_validator import SQLValidator
+from app.executor.sql_executor import SQLExecutor
+from app.service.text2sql_service import Text2SQLService
+
+from app.config import settings
 
 
-def build_schema_context():
-    context = {
-        "tables": []
-    }
+def create_service():
 
-    with get_connection() as connection:
-        with connection.cursor() as cursor:
+    # 1. LLM client
+    llm = LLMClient(
+        temperature=0.0,
+        max_tokens=2000,
+    )
 
-            for item in ALLOWLIST:
+    # 2. SQL Generator
+    generator = SQLGenerator(llm)
 
-                columns = inspect_table(
-                    cursor=cursor,
-                    catalog=item["catalog"],
-                    schema=item["schema"],
-                    table=item["table"],
-                )
+    # 3. SQL Validator
+    validator = SQLValidator()
 
-                context["tables"].append({
-                    "full_name": (
-                        f'{item["catalog"]}.'
-                        f'{item["schema"]}.'
-                        f'{item["table"]}'
-                    ),
-                    "columns": columns,
-                })
+    # 4. Databricks SQL Executor
+    executor = SQLExecutor(
+        validator=validator,
+        max_result_rows=settings.SQL_MAX_RESULT_ROWS,
+    )
 
-    return context
+    # 5. Unified service
+    return Text2SQLService(
+        generator=generator,
+        executor=executor,
+    )
 
 
 def main():
-    context = build_schema_context()
 
-    output_path = Path("artifacts/schema_context.json")
-    output_path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
 
-    output_path.write_text(
-        json.dumps(context, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    service = create_service()
 
-    print(f"Schema context generated: {output_path}")
-    print(f"Tables inspected: {len(context['tables'])}")
+    question = input("Enter your question: ").strip()
+
+    result = service.ask(question)
+
+    print("\n========== Text-to-SQL Result ==========\n")
+
+    print(json.dumps(
+        result,
+        indent=2,
+        ensure_ascii=False,
+        default=str,
+    ))
 
 
 if __name__ == "__main__":

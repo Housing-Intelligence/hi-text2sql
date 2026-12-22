@@ -24,6 +24,31 @@ def get_connection():
         credentials_provider=lambda: oauth_service_principal(config),
     )
 
+def inspect_table_description(
+    cursor,
+    catalog,
+    schema,
+    table,
+):
+    query = f"""
+        SELECT
+            comment
+        FROM `{catalog}`.information_schema.tables
+        WHERE table_schema = '{schema}'
+          AND table_name = '{table}'
+    """
+
+    cursor.execute(query)
+
+    row = cursor.fetchone()
+
+    if row is None:
+        raise ValueError(
+            f"Table not found or not visible: "
+            f"{catalog}.{schema}.{table}"
+        )
+
+    return row[0]
 
 def inspect_table(cursor, catalog, schema, table):
     query = f"""
@@ -57,3 +82,32 @@ def inspect_table(cursor, catalog, schema, table):
         )
 
     return columns
+
+def inspect_sample_rows(
+    cursor,
+    catalog,
+    schema,
+    table,
+    limit=5,
+):
+    query = f"""
+        SELECT *
+        FROM `{catalog}`.`{schema}`.`{table}`
+        LIMIT {int(limit)}
+    """
+
+    cursor.execute(query)
+
+    column_names = [
+        column[0]
+        for column in cursor.description
+    ]
+
+    rows = cursor.fetchall()
+
+    sample_rows = [
+        dict(zip(column_names, row))
+        for row in rows
+    ]
+
+    return sample_rows

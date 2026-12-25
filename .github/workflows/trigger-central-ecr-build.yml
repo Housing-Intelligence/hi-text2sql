@@ -55,7 +55,7 @@ jobs:
           CICD_ENVIRONMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || vars.CICD_ENVIRONMENT }}
           INPUT_IMAGE_TAGS: ${{ github.event_name == 'workflow_dispatch' && inputs.image_tags || '' }}
           TARGET_REPOSITORY: Housing-Intelligence/hi-text2sql
-          IMAGE_NAME: hi-text2sql
+          IMAGE_NAME: text2sql
         run: |
           if [[ -z "$INPUT_IMAGE_TAGS" ]]; then
             IMAGE_TAGS="latest,sha-${GITHUB_SHA}"

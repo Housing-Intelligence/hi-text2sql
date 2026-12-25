@@ -22,7 +22,6 @@ class Text2SQLService:
             generation = self.generator.generate(question)
 
         except Exception:
-            # Log the full exception in the application layer.
             import logging
             logging.exception("SQL generation failed")
 

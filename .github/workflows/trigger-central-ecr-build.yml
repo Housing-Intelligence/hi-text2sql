@@ -1,0 +1,88 @@
+name: Trigger centralized ECR build
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - docker/Dockerfile
+      - .dockerignore
+      - requirements.txt
+      - app/**
+      - artifacts/**
+      - .github/workflows/trigger-central-ecr-build.yml
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Deployment environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - prod
+
+      image_tags:
+        description: "Docker image tags, comma-separated"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate dispatch configuration
+        env:
+          CICD_ENVIRONMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || vars.CICD_ENVIRONMENT }}
+          CICD_TRIGGER_TOKEN: ${{ secrets.CICD_TRIGGER_TOKEN }}
+        run: |
+          if [[ -z "$CICD_ENVIRONMENT" ]]; then
+            echo "Repository variable CICD_ENVIRONMENT is required." >&2
+            exit 1
+          fi
+
+          if [[ -z "$CICD_TRIGGER_TOKEN" ]]; then
+            echo "Repository secret CICD_TRIGGER_TOKEN is required." >&2
+            exit 1
+          fi
+
+      - name: Dispatch centralized Docker build
+        env:
+          GH_TOKEN: ${{ secrets.CICD_TRIGGER_TOKEN }}
+          CICD_ENVIRONMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || vars.CICD_ENVIRONMENT }}
+          INPUT_IMAGE_TAGS: ${{ github.event_name == 'workflow_dispatch' && inputs.image_tags || '' }}
+          TARGET_REPOSITORY: Housing-Intelligence/hi-text2sql
+          IMAGE_NAME: hi-text2sql
+        run: |
+          if [[ -z "$INPUT_IMAGE_TAGS" ]]; then
+            IMAGE_TAGS="latest,sha-${GITHUB_SHA}"
+          else
+            IMAGE_TAGS="$INPUT_IMAGE_TAGS"
+          fi
+
+          payload="$(jq -n \
+            --arg environment "$CICD_ENVIRONMENT" \
+            --arg target_repository "$TARGET_REPOSITORY" \
+            --arg image_name "$IMAGE_NAME" \
+            --arg image_tags "$IMAGE_TAGS" \
+            '{
+              ref: "main",
+              inputs: {
+                environment: $environment,
+                target_repository: $target_repository,
+                app_directory: ".",
+                image_name: $image_name,
+                image_tags: $image_tags
+              }
+            }')"
+
+          curl --fail-with-body --silent --show-error \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            "https://api.github.com/repos/Housing-Intelligence/hi-platform-cicd/actions/workflows/docker-build-push-ecr.yml/dispatches" \
+            -d "$payload"
